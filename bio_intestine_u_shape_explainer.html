@@ -1,0 +1,238 @@
+
+<style>
+  h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .step-btn{cursor:pointer;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 18px;font-size:14px;color:var(--color-text-primary);transition:background .15s,transform .1s}
+  .step-btn:hover{background:var(--color-background-tertiary)}
+  .step-btn:active{transform:scale(0.97)}
+  .step-btn.active{border-color:#1D9E75;color:#0F6E56;background:#E1F5EE}
+  .card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+  .badge{display:inline-block;border-radius:var(--border-radius-md);font-size:12px;padding:3px 10px;margin-right:6px}
+  .badge-green{background:#E1F5EE;color:#0F6E56}
+  .badge-amber{background:#FAEEDA;color:#633806}
+  .badge-blue{background:#E6F1FB;color:#0C447C}
+  @keyframes flow{to{stroke-dashoffset:-24}}
+  @keyframes bubble{0%{transform:translateY(0)opacity:1}100%{transform:translateY(-40px);opacity:0}}
+  .flow-anim{stroke-dasharray:8 6;animation:flow 1.4s linear infinite}
+  .flow-anim-slow{stroke-dasharray:8 6;animation:flow 2.2s linear infinite}
+  @media(prefers-reduced-motion:reduce){.flow-anim,.flow-anim-slow{animation:none}}
+</style>
+
+<h2 class="sr-only">The Bio-Intestine U-shaped biogas digester — step by step visual explainer</h2>
+
+<div style="padding:1rem 0 0.5rem">
+  <p style="font-size:15px;color:var(--color-text-secondary);margin:0 0 1rem">Tap each step to see how it works 👇</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem" id="step-nav">
+    <button class="step-btn active" onclick="showStep(0)">1. What is it?</button>
+    <button class="step-btn" onclick="showStep(1)">2. Feed waste in</button>
+    <button class="step-btn" onclick="showStep(2)">3. Bacteria eat it</button>
+    <button class="step-btn" onclick="showStep(3)">4. Gas rises up</button>
+    <button class="step-btn" onclick="showStep(4)">5. Stirrer mixes</button>
+    <button class="step-btn" onclick="showStep(5)">6. Collect & use</button>
+  </div>
+
+  <div id="step-content"></div>
+
+  <svg width="100%" viewBox="0 0 680 370" id="main-svg" style="margin-top:8px">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- === GROUND LINE === -->
+    <line x1="40" y1="340" x2="640" y2="340" stroke="var(--color-border-secondary)" stroke-width="1"/>
+
+    <!-- === LEG 1 (LEFT) === -->
+    <rect id="leg1" x="100" y="80" width="130" height="240" rx="10" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.5"/>
+    <text class="th" x="165" y="60" text-anchor="middle" fill="#085041" font-size="13">LEG 1</text>
+    <text class="ts" x="165" y="75" text-anchor="middle" fill="#0F6E56" font-size="11">Feeding zone</text>
+
+    <!-- === BOTTOM CURVE === -->
+    <path d="M100 320 Q100 355 165 355 Q230 355 230 320" fill="#9FE1CB" stroke="#1D9E75" stroke-width="1.5"/>
+    <text class="ts" x="165" y="363" text-anchor="middle" fill="#085041" font-size="11">U-bend (curve)</text>
+
+    <!-- === LEG 2 (RIGHT) === -->
+    <rect id="leg2" x="230" y="80" width="130" height="240" rx="10" fill="#B5D4F4" stroke="#185FA5" stroke-width="1.5"/>
+    <text class="th" x="295" y="60" text-anchor="middle" fill="#042C53" font-size="13">LEG 2</text>
+    <text class="ts" x="295" y="75" text-anchor="middle" fill="#185FA5" font-size="11">Gas-making zone</text>
+
+    <!-- === FEED INLET === -->
+    <rect id="inlet-pipe" x="140" y="28" width="20" height="56" rx="5" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+    <text class="ts" x="110" y="22" text-anchor="middle" fill="#633806" font-size="11">Waste in</text>
+    <path d="M110 26 L140 34" stroke="#BA7517" stroke-width="0.8" fill="none" marker-end="url(#arr2)"/>
+
+    <!-- === GAS OUTLET TOP LEG2 === -->
+    <rect id="gas-pipe" x="275" y="28" width="20" height="56" rx="5" fill="#9FE1CB" stroke="#0F6E56" stroke-width="1"/>
+    <text class="ts" x="330" y="22" text-anchor="middle" fill="#085041" font-size="11">Biogas out ↑</text>
+    <path d="M330 26 L295 34" stroke="#0F6E56" stroke-width="0.8" fill="none" marker-end="url(#arr2)"/>
+
+    <!-- === SLURRY OUTLET LEG2 BOTTOM === -->
+    <rect id="slurry-pipe" x="310" y="290" width="60" height="18" rx="5" fill="#C0DD97" stroke="#3B6D11" stroke-width="1"/>
+    <text class="ts" x="400" y="304" text-anchor="start" fill="#27500A" font-size="11">Slurry/fertiliser out</text>
+
+    <!-- === FLOW LINES IN LEG1 (animated) === -->
+    <line id="fl1" class="flow-anim" x1="153" y1="90" x2="153" y2="310" stroke="#1D9E75" stroke-width="2" fill="none" opacity="0.7"/>
+    <line id="fl2" class="flow-anim" x1="175" y1="90" x2="175" y2="310" stroke="#0F6E56" stroke-width="1.5" fill="none" opacity="0.5" style="animation-delay:0.5s"/>
+
+    <!-- === FLOW LINES IN LEG2 (animated, upward = reversed) === -->
+    <line id="fl3" class="flow-anim-slow" x1="253" y1="310" x2="253" y2="100" stroke="#185FA5" stroke-width="2" fill="none" opacity="0.6"/>
+    <line id="fl4" class="flow-anim-slow" x1="275" y1="310" x2="275" y2="100" stroke="#378ADD" stroke-width="1.5" fill="none" opacity="0.5" style="animation-delay:0.7s"/>
+
+    <!-- === STIRRER IN LEG 1 === -->
+    <g id="stirrer-group">
+      <rect x="125" y="152" width="80" height="10" rx="5" fill="#BA7517" stroke="#633806" stroke-width="1" opacity="0.9"/>
+      <rect x="148" y="128" width="10" height="58" rx="4" fill="#633806" stroke="#412402" stroke-width="0.5"/>
+      <text class="ts" x="65" y="168" text-anchor="middle" fill="#633806" font-size="11">Arduino</text>
+      <text class="ts" x="65" y="180" text-anchor="middle" fill="#633806" font-size="11">stirrer</text>
+      <path d="M88 172 L125 162" stroke="#BA7517" stroke-width="0.8" fill="none" marker-end="url(#arr2)"/>
+    </g>
+
+    <!-- === GAS BUBBLES IN LEG2 === -->
+    <g id="bubbles">
+      <circle cx="260" cy="260" r="5" fill="#9FE1CB" stroke="#1D9E75" stroke-width="1" opacity="0.8">
+        <animateMotion dur="2s" repeatCount="indefinite" path="M0,0 Q5,-20 0,-40 Q-5,-60 0,-80"/>
+        <animate attributeName="opacity" values="0.8;0.3;0" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="280" cy="230" r="4" fill="#9FE1CB" stroke="#1D9E75" stroke-width="1" opacity="0.7">
+        <animateMotion dur="2.5s" repeatCount="indefinite" begin="0.8s" path="M0,0 Q-4,-20 0,-50 Q4,-80 0,-110"/>
+        <animate attributeName="opacity" values="0.7;0.4;0" dur="2.5s" repeatCount="indefinite" begin="0.8s"/>
+      </circle>
+      <circle cx="300" cy="200" r="3" fill="#B5D4F4" stroke="#185FA5" stroke-width="1" opacity="0.6">
+        <animateMotion dur="3s" repeatCount="indefinite" begin="1.4s" path="M0,0 Q3,-15 0,-45"/>
+        <animate attributeName="opacity" values="0.6;0.2;0" dur="3s" repeatCount="indefinite" begin="1.4s"/>
+      </circle>
+    </g>
+
+    <!-- === WATER PRESSURE CHAMBER (top connecting box) === -->
+    <rect id="wpc" x="100" y="68" width="260" height="18" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1" opacity="0.6"/>
+    <text class="ts" x="230" y="81" text-anchor="middle" fill="#0C447C" font-size="10">Water pressure balancing chamber</text>
+
+    <!-- === SMART METER / ARDUINO === -->
+    <rect x="460" y="100" width="170" height="110" rx="10" fill="var(--color-background-secondary)" stroke="var(--color-border-secondary)" stroke-width="1"/>
+    <text class="th" x="545" y="122" text-anchor="middle" fill="var(--color-text-primary)" font-size="13">Smart Meter</text>
+    <text class="ts" x="545" y="140" text-anchor="middle" fill="var(--color-text-secondary)" font-size="11">Arduino control hub</text>
+    <rect x="472" y="148" width="146" height="50" rx="6" fill="#1D9E75" stroke="#085041" stroke-width="0.5"/>
+    <text class="th" x="545" y="167" text-anchor="middle" fill="#E1F5EE" font-size="12" id="lcd-line1">🔥 Gas: 0.8 kPa</text>
+    <text class="ts" x="545" y="184" text-anchor="middle" fill="#9FE1CB" font-size="10" id="lcd-line2">💧 Temp: 34°C | KES 2.40</text>
+    <path d="M360 148 L460 148" stroke="#185FA5" stroke-width="0.8" stroke-dasharray="4 3" fill="none" marker-end="url(#arr2)"/>
+    <text class="ts" x="410" y="141" text-anchor="middle" fill="#185FA5" font-size="10">sensor data</text>
+
+    <!-- === SOLAR PANEL === -->
+    <rect x="460" y="240" width="170" height="60" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+    <text class="th" x="545" y="260" text-anchor="middle" fill="#412402" font-size="12">☀️ Solar Panel</text>
+    <text class="ts" x="545" y="278" text-anchor="middle" fill="#633806" font-size="10">Charges 12V battery</text>
+    <text class="ts" x="545" y="292" text-anchor="middle" fill="#633806" font-size="10">Powers everything off-grid</text>
+
+    <!-- === BIOGAS LAMP === -->
+    <ellipse cx="545" cy="335" rx="25" ry="15" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+    <rect x="538" y="316" width="14" height="20" rx="3" fill="#D3D1C7" stroke="#888780" stroke-width="0.5"/>
+    <text class="ts" x="545" y="360" text-anchor="middle" fill="#633806" font-size="11">Biogas lamp 💡</text>
+
+  </svg>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:0.5rem" id="legend">
+    <span class="badge badge-green">🟢 Leg 1 — Waste breaks down</span>
+    <span class="badge badge-blue">🔵 Leg 2 — Methane forms</span>
+    <span class="badge badge-amber">🟡 Arduino controls stirrer</span>
+  </div>
+</div>
+
+<script>
+const steps=[
+  {
+    title:"🦠 The Big Idea — A Digestive System for Waste!",
+    color:"#E1F5EE",border:"#1D9E75",textColor:"#085041",
+    body:`<p style="font-size:15px;line-height:1.7;color:var(--color-text-primary)">Imagine your stomach — food goes in one end, gets digested by tiny bacteria, and useful stuff comes out the other end.<br><br>The <strong>Bio-Intestine digester</strong> works <em>exactly</em> the same way, but for cow dung and food waste. Tiny invisible bacteria eat the waste and burp out <strong>methane gas</strong> — which you can burn for cooking or lighting!</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <div style="background:#E1F5EE;border-radius:8px;padding:10px 14px;font-size:13px;color:#085041">🐄 Cow dung in → 🔥 Gas out</div>
+      <div style="background:#E6F1FB;border-radius:8px;padding:10px 14px;font-size:13px;color:#0C447C">U-shape = longer path = more gas</div>
+    </div>`
+  },
+  {
+    title:"🥗 Step 1 — Feed Waste Into Leg 1",
+    color:"#FAEEDA",border:"#BA7517",textColor:"#412402",
+    body:`<p style="font-size:15px;line-height:1.7;color:var(--color-text-primary)">You mix cow dung or food waste with water and pour it into <strong>Leg 1</strong> (the left tube) through the inlet pipe at the top.<br><br>The waste flows <strong>downward</strong> through Leg 1, around the U-bend at the bottom, and then <strong>upward</strong> through Leg 2. This long winding journey gives bacteria maximum time to do their work — just like food moving through your intestines!</p>
+    <div style="background:#FAEEDA;border-radius:8px;padding:10px 14px;font-size:13px;color:#633806;margin-top:12px">📏 <strong>Longer path = more digestion time = more gas produced</strong></div>`
+  },
+  {
+    title:"🦠 Step 2 — Bacteria Eat the Waste",
+    color:"#E1F5EE",border:"#1D9E75",textColor:"#085041",
+    body:`<p style="font-size:15px;line-height:1.7;color:var(--color-text-primary)">Millions of tiny bacteria live inside the warm, sealed tank. They <strong>cannot see light and cannot breathe oxygen</strong> — they love dark wet places!<br><br>They slowly eat the organic waste and release <strong>methane gas (CH₄)</strong> as a byproduct. The warmer the tank, the faster they eat. Best temperature: <strong>32–38°C</strong></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <div style="background:#E1F5EE;border-radius:8px;padding:8px 12px;font-size:13px;color:#085041">🌡️ 32–38°C = happy bacteria</div>
+      <div style="background:#E6F1FB;border-radius:8px;padding:8px 12px;font-size:13px;color:#0C447C">⏱️ Takes 10–21 days to start</div>
+    </div>`
+  },
+  {
+    title:"💨 Step 3 — Gas Rises & Gets Collected",
+    color:"#E6F1FB",border:"#185FA5",textColor:"#042C53",
+    body:`<p style="font-size:15px;line-height:1.7;color:var(--color-text-primary)">As bacteria produce methane, tiny <strong>gas bubbles rise up</strong> through Leg 2 (you can see the animated bubbles on the diagram!).<br><br>The gas collects at the top. A smart <strong>water pressure chamber</strong> sits across both legs — when gas pressure builds up, it pushes the liquid out to balance. The gas then flows out through the outlet pipe and into a storage bag or directly to a burner.</p>
+    <div style="background:#E6F1FB;border-radius:8px;padding:10px 14px;font-size:13px;color:#0C447C;margin-top:12px">🎯 <strong>Patent insight:</strong> The water pressure difference between legs naturally circulates the slurry — no pump needed!</div>`
+  },
+  {
+    title:"⚙️ Step 4 — Arduino Stirrer Boosts Gas by 12%",
+    color:"#FAEEDA",border:"#BA7517",textColor:"#412402",
+    body:`<p style="font-size:15px;line-height:1.7;color:var(--color-text-primary)">Without stirring, a hard crust forms on top of the waste — like the skin on cold porridge — and it blocks bacteria from reaching new food.<br><br>The <strong>Arduino runs a motor every 4 hours for 30 minutes</strong>, spinning paddle blades in Leg 1 to break up that crust and mix fresh waste with active bacteria. This boosts gas yield by up to <strong>12%</strong>!</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <div style="background:#FAEEDA;border-radius:8px;padding:8px 12px;font-size:13px;color:#633806">🕐 30 min ON → 3.5 hrs OFF</div>
+      <div style="background:#E1F5EE;border-radius:8px;padding:8px 12px;font-size:13px;color:#085041">📈 +12% more methane</div>
+    </div>`
+  },
+  {
+    title:"🔥 Step 5 — Cook, Light Up & Grow Food!",
+    color:"#E1F5EE",border:"#1D9E75",textColor:"#085041",
+    body:`<p style="font-size:15px;line-height:1.7;color:var(--color-text-primary)">The system produces <strong>three useful outputs</strong> at once — that's what makes it a circular economy machine:</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <div style="background:#E1F5EE;border-radius:8px;padding:10px 14px;font-size:13px;color:#085041">🔥 <strong>Biogas</strong> — burns in a lamp or stove</div>
+      <div style="background:#C0DD97;border-radius:8px;padding:10px 14px;font-size:13px;color:#173404">🌿 <strong>Bio-slurry</strong> — rich liquid fertiliser for the Sukuma garden</div>
+      <div style="background:#E6F1FB;border-radius:8px;padding:10px 14px;font-size:13px;color:#0C447C">📊 <strong>Smart meter data</strong> — shows gas pressure, temperature & KES value in real time</div>
+    </div>
+    <div style="background:#FAEEDA;border-radius:8px;padding:10px 14px;font-size:13px;color:#633806;margin-top:10px">💡 <strong>PAYG business model:</strong> Households pay per unit of gas used — like M-KOPA for solar!</div>`
+  }
+];
+
+let current=0;
+function showStep(i){
+  current=i;
+  document.querySelectorAll('.step-btn').forEach((b,j)=>{
+    b.classList.toggle('active',j===i);
+  });
+  const s=steps[i];
+  document.getElementById('step-content').innerHTML=`
+    <div class="card" style="border-color:${s.border};border-left:3px solid ${s.border}">
+      <p style="font-size:15px;font-weight:500;color:${s.textColor};margin:0 0 8px">${s.title}</p>
+      ${s.body}
+    </div>`;
+
+  // Highlight relevant SVG parts
+  const hl={
+    0:['leg1','leg2'],
+    1:['leg1','inlet-pipe'],
+    2:['leg1','fl1','fl2'],
+    3:['gas-pipe','fl3','fl4','bubbles'],
+    4:['stirrer-group'],
+    5:['slurry-pipe','gas-pipe']
+  };
+  ['leg1','leg2','inlet-pipe','gas-pipe','slurry-pipe','stirrer-group','wpc'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.style.filter='opacity(0.25)';
+  });
+  (hl[i]||[]).forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.style.filter='';
+  });
+
+  // Animate LCD display
+  const msgs=[
+    ['🔬 Bio-Intestine ON','Bacteria active...'],
+    ['📥 Feeding waste...','Mix: 1:4 dung:water'],
+    ['🦠 Digestion: 68%','Temp: 35°C ✅'],
+    ['💨 Gas: 1.2 kPa','CH₄ rising...'],
+    ['⚙️ Stirrer: ON','Next cycle: 3.5hrs'],
+    ['🔥 Gas: 0.8 kPa','KES 2.40 generated']
+  ];
+  document.getElementById('lcd-line1').textContent=msgs[i][0];
+  document.getElementById('lcd-line2').textContent=msgs[i][1];
+}
+showStep(0);
+</script>
